@@ -38,6 +38,19 @@
     }
   }
 
+  function dateAr(isoDate) {
+    if (!isoDate) return "";
+    try {
+      var parts = String(isoDate).split("-");
+      var dt = new Date(Date.UTC(+parts[0], +parts[1] - 1, +parts[2]));
+      return new Intl.DateTimeFormat("ar-EG-u-nu-latn", {
+        timeZone: "UTC", day: "numeric", month: "long", year: "numeric"
+      }).format(dt);
+    } catch (e) {
+      return String(isoDate);
+    }
+  }
+
   function setStatus(text, cls) {
     var chip = $("status-chip");
     if (!chip) return;
@@ -68,7 +81,7 @@
     setText("sar", d.sar ? num(egp / Number(d.sar), 2) : "—");
 
     var when = stamp(d.goldTime) || stamp(new Date().toISOString());
-    var fxLine = d.fxDate ? " · سعر الصرف بتاريخ " + d.fxDate : "";
+    var fxLine = d.fxDate ? " · سعر الصرف بتاريخ " + dateAr(d.fxDate) : "";
     var line = "آخر تحديث: " + when + " (بتوقيت القاهرة)" + fxLine;
     setText("updated-at", line);
     setText("footer-updated", line);
