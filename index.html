@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>الذهب اليوم | أسعار الذهب والدولار في مصر</title>
+<meta name="description" content="أسعار الذهب في مصر لحظة بلحظة: عيار 24 و21 و18 و14، الجنيه الذهب، الأونصة، وسعر الدولار واليورو والريال السعودي بالجنيه المصري، مع مصدر كل رقم وطريقة الحساب.">
+<meta property="og:title" content="الذهب اليوم | أسعار الذهب والدولار في مصر">
+<meta property="og:description" content="لوحة أسعار الذهب والدولار في مصر، محسوبة من البورصة العالمية ومحوّلة للجنيه المصري، مع مصدر كل رقم.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="ar_EG">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="index.html">
+      <span class="brand-mark" aria-hidden="true">Au</span>
+      <span class="brand-text">الذهب اليوم<small>أسعار الذهب والدولار في مصر</small></span>
+    </a>
+    <nav class="nav">
+      <a href="index.html">الأسعار</a>
+      <a href="gold-price-guide.html">دليل الشراء</a>
+      <a href="#method">طريقة الحساب</a>
+      <a href="#sources">المصادر</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <h1>أسعار الذهب والدولار في مصر</h1>
+    <p class="lede">لوحة واحدة تجمع سعر جرام الذهب بكل العيارات، والجنيه الذهب، والأونصة، وأسعار الدولار واليورو والريال السعودي مقابل الجنيه المصري.</p>
+    <div class="status-row">
+      <span class="status-chip" id="status-chip">جارٍ تحميل الأسعار…</span>
+      <button class="refresh" id="refresh-btn" type="button">تحديث الأرقام</button>
+    </div>
+  </section>
+
+  <section class="panel" aria-label="لوحة الأسعار">
+    <div class="panel-head">
+      <h2>الأسعار الآن</h2>
+      <span class="updated" id="updated-at">—</span>
+    </div>
+
+    <div class="grid">
+      <article class="card card-gold">
+        <h3>ذهب عيار 24</h3>
+        <p class="value"><span id="g24">—</span> <span class="unit">ج.م / جرام</span></p>
+        <p class="note">نقاء 999</p>
+        <p class="src">المصدر: سعر الأونصة العالمي محوّلاً بسعر الدولار</p>
+      </article>
+
+      <article class="card card-gold">
+        <h3>ذهب عيار 21</h3>
+        <p class="value"><span id="g21">—</span> <span class="unit">ج.م / جرام</span></p>
+        <p class="note">نقاء 875 — الأكثر تداولاً في مصر</p>
+        <p class="src">المصدر: سعر الأونصة العالمي محوّلاً بسعر الدولار</p>
+      </article>
+
+      <article class="card card-gold">
+        <h3>ذهب عيار 18</h3>
+        <p class="value"><span id="g18">—</span> <span class="unit">ج.م / جرام</span></p>
+        <p class="note">نقاء 750</p>
+        <p class="src">المصدر: سعر الأونصة العالمي محوّلاً بسعر الدولار</p>
+      </article>
+
+      <article class="card card-gold">
+        <h3>ذهب عيار 14</h3>
+        <p class="value"><span id="g14">—</span> <span class="unit">ج.م / جرام</span></p>
+        <p class="note">نقاء 585</p>
+        <p class="src">المصدر: سعر الأونصة العالمي محوّلاً بسعر الدولار</p>
+      </article>
+
+      <article class="card">
+        <h3>الجنيه الذهب</h3>
+        <p class="value"><span id="pound">—</span> <span class="unit">ج.م</span></p>
+        <p class="note">٨ جرامات عيار 21</p>
+        <p class="src">المصدر: محسوب من سعر عيار 21</p>
+      </article>
+
+      <article class="card">
+        <h3>الأونصة</h3>
+        <p class="value"><span id="oz-usd">—</span> <span class="unit">دولار</span></p>
+        <p class="note">تعادل <span id="oz-egp">—</span> ج.م</p>
+        <p class="src">المصدر: البورصة العالمية للذهب</p>
+      </article>
+
+      <article class="card card-fx">
+        <h3>الدولار الأمريكي</h3>
+        <p class="value"><span id="usd">—</span> <span class="unit">ج.م</span></p>
+        <p class="note">١ دولار</p>
+        <p class="src">المصدر: أسعار العملات المرجعية</p>
+      </article>
+
+      <article class="card card-fx">
+        <h3>اليورو</h3>
+        <p class="value"><span id="eur">—</span> <span class="unit">ج.م</span></p>
+        <p class="note">١ يورو</p>
+        <p class="src">المصدر: أسعار العملات المرجعية</p>
+      </article>
+
+      <article class="card card-fx">
+        <h3>الريال السعودي</h3>
+        <p class="value"><span id="sar">—</span> <span class="unit">ج.م</span></p>
+        <p class="note">١ ريال</p>
+        <p class="src">المصدر: أسعار العملات المرجعية</p>
+      </article>
+    </div>
+
+    <p class="disclaimer">
+      الأرقام دي محسوبة من سعر الذهب العالمي وسعر صرف الدولار، وبتنزل هنا بشكل تلقائي من مصادرها.
+      سعر الصاغة في السوق المحلي بيزيد عليها عادةً ٣–٥٪ (مصنعية ودمغة)، وبيفرق من تاجر لتاني.
+      الأرقام استرشادية ومش عرض بيع أو شراء.
+    </p>
+  </section>
+
+  <section class="explain">
+    <h2>إيه اللي بيحرّك سعر الذهب في مصر؟</h2>
+    <div class="three">
+      <div>
+        <h3>سعر الأونصة عالميًا</h3>
+        <p>سعر الذهب بيتحدد في البورصات العالمية بالأونصة (٣١.١ جرام تقريبًا). لما الأونصة تطلع، الجرام في مصر بيطلع معاها.</p>
+      </div>
+      <div>
+        <h3>سعر الدولار</h3>
+        <p>الذهب في مصر بيتسعّر بالجنيه، فلما الدولار يغلى مقابل الجنيه، سعر الجرام بيزيد حتى لو الأونصة واقفة.</p>
+      </div>
+      <div>
+        <h3>الطلب والمصنعية</h3>
+        <p>في المواسم والأفراح الطلب بيزيد، والصايغة بتزود مصنعية على الجرام. ده اللي بيفسّر فرق السعر بين تاجر وتاني.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="article-teaser">
+    <div>
+      <span class="tag">أول مقال</span>
+      <h2>إزاي تقرأ سعر الذهب قبل ما تشتري؟</h2>
+      <p>سعر الجرام مش كل الفاتورة. المقال بيشرح العيارات ومعناها، وإزاي بيتحسب سعر الجرام من الأونصة، وإيه الفرق بين سعر الشراء والبيع، والمصنعية والدمغة، وقائمة أسئلة تسألها للصايغة قبل ما تدفع.</p>
+      <a class="btn" href="gold-price-guide.html">اقرأ الدليل كامل</a>
+    </div>
+  </section>
+
+  <section id="method" class="method">
+    <h2>طريقة الحساب</h2>
+    <ul>
+      <li>سعر الأونصة بالجنيه = سعر الأونصة بالدولار × سعر صرف الدولار مقابل الجنيه.</li>
+      <li>سعر الجرام عيار 24 = سعر الأونصة بالجنيه ÷ ٣١.١٠٣٤٧٦٨.</li>
+      <li>عيار 21 = عيار 24 × (٢١ ÷ ٢٤)، وعيار 18 = عيار 24 × (١٨ ÷ ٢٤)، وعيار 14 = عيار 24 × (١٤ ÷ ٢٤).</li>
+      <li>الجنيه الذهب = ٨ جرامات × سعر جرام عيار 21.</li>
+      <li>اليورو والريال بالجنيه = سعر الدولار بالجنيه ÷ سعر العملة مقابل الدولار.</li>
+    </ul>
+    <p>الحساب ده بيدي سعر المعدن نفسه من غير مصنعية ولا دمغة ولا هامش التاجر، وده السبب إن سعر الصاغة بيكون أعلى شوية.</p>
+  </section>
+
+  <section id="sources" class="sources">
+    <h2>المصادر</h2>
+    <ul>
+      <li>سعر الأونصة العالمي: <a href="https://gold-api.com/" target="_blank" rel="noopener">gold-api.com</a> — واجهة مجانية بتحدّث سعر الذهب لحظيًا.</li>
+      <li>أسعار العملات: <a href="https://github.com/fawazahmed0/exchange-api" target="_blank" rel="noopener">currency-api</a> — بيانات مفتوحة (CC0) بتتحدّث يوميًا.</li>
+      <li>الأسعار المحلية في الصاغة: <a href="https://market.isagha.com/prices" target="_blank" rel="noopener">آي صاغة</a> — للمقارنة، وإحنا مش بننشر أرقامهم هنا.</li>
+    </ul>
+    <p class="small">
+      الأرقام في الصفحة دي بتتحدّث أوتوماتيك كل ما تفتحها، وكل رقم مكتوب جنبه مصدره.
+      لو التحديث المباشر اتعطّل، الصفحة بتعرض آخر أرقام محفوظة عندها وبتقولك إنها محفوظة.
+    </p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p><strong>الذهب اليوم</strong> — موقع أسعار الذهب والدولار في مصر.</p>
+    <p class="small">المحتوى لأغراض المعلومات العامة، ومش نصيحة استثمارية. الأسعار استرشادية وبتختلف عن سعر الصاغة الفعلي.</p>
+    <p class="small" id="footer-updated">—</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
