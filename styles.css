@@ -109,6 +109,7 @@ a:hover { text-decoration: underline; }
 .panel-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
 .panel-head h2 { font-size: 22px; margin: 0; }
 .updated { font-size: 13.5px; color: var(--ink-soft); }
+.stamps { display: flex; flex-direction: column; gap: 3px; align-items: flex-end; }
 
 .grid {
   display: grid;

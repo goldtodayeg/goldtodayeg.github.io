@@ -80,11 +80,20 @@
     setText("eur", d.eur ? num(egp / Number(d.eur), 2) : "—");
     setText("sar", d.sar ? num(egp / Number(d.sar), 2) : "—");
 
-    var when = stamp(d.goldTime) || stamp(new Date().toISOString());
-    var fxLine = d.fxDate ? " · سعر الصرف بتاريخ " + dateAr(d.fxDate) : "";
-    var line = "آخر تحديث: " + when + " (بتوقيت القاهرة)" + fxLine;
-    setText("updated-at", line);
-    setText("footer-updated", line);
+    var goldWhen = d.goldTime ? stamp(d.goldTime) : "";
+    var goldLine = goldWhen
+      ? "سعر الذهب: آخر تحديث من المصدر " + goldWhen + " (بتوقيت القاهرة)"
+      : "سعر الذهب: المصدر مش باعت وقت تحديث، فالوقت غير معروف";
+
+    var fxWhen = d.fxDate ? dateAr(d.fxDate) : "";
+    var fxLine = fxWhen
+      ? "سعر الصرف: بيانات يوم " + fxWhen + " (بيتحدّث يوميًا)"
+      : "سعر الصرف: تاريخ البيانات غير معروف";
+
+    setText("updated-at", goldLine);
+    setText("fx-updated", fxLine);
+    setText("footer-updated", goldLine);
+    setText("footer-fx-updated", fxLine);
 
     if (live) {
       setStatus("أسعار حيّة من المصادر", "live");
